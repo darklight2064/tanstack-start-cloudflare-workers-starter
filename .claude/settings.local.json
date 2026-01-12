@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Bash(pnpm exec tsc:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git remote add:*)"
+    ]
+  }
+}
