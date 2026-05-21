@@ -3,7 +3,7 @@
   "name": "better-auth-cloudflare-tanstack-start",
   "type": "javascript",
   "build": {
-    "command": "pnpm install && pnpm build",
+    "command": "npm install && npm run build",
     "cwd": "./",
     "watch_paths": ["src/**/*"]
   },
@@ -48,11 +48,11 @@
     "steps": [
       {
         "title": "Install dependencies",
-        "command": "pnpm install"
+        "command": "npm install"
       },
       {
         "title": "Build application",
-        "command": "pnpm build"
+        "command": "npm run build"
       }
     ]
   }

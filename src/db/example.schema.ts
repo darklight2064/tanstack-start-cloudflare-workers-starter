@@ -6,8 +6,8 @@
  * 1. Uncomment the code below
  * 2. Import it in ./schema.ts
  * 3. Add it to the schema export
- * 4. Run `pnpm db:generate` to create migrations
- * 5. Run `pnpm db:migrate:dev` to apply migrations
+ * 4. Run `npm run db:generate` to create migrations
+ * 5. Run `npm run db:migrate:dev` to apply migrations
  */
 
 /*

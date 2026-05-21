@@ -6,16 +6,16 @@ This document provides guidelines for safely managing database migrations in thi
 
 ```bash
 # Generate a new migration from schema changes
-pnpm drizzle-kit generate
+npx drizzle-kit generate
 
 # Check migration status (no changes = schema in sync)
-pnpm drizzle-kit generate  # Should show "No changes detected"
+npx drizzle-kit generate  # Should show "No changes detected"
 
 # Apply migrations locally
-pnpm drizzle-kit migrate
+npx drizzle-kit migrate
 
 # Apply migrations to production
-pnpm drizzle-kit migrate --config=drizzle.config.ts
+npx drizzle-kit migrate --config=drizzle.config.ts
 # (Ensure CLOUDFLARE_* env vars are set)
 ```
 
@@ -40,9 +40,9 @@ pnpm drizzle-kit migrate --config=drizzle.config.ts
 ## Development Workflow
 
 1. **Modify Schema**: Edit `src/db/*.schema.ts` files
-2. **Generate Migration**: Run `pnpm drizzle-kit generate`
+2. **Generate Migration**: Run `npx drizzle-kit generate`
 3. **Review Migration**: Check the generated `.sql` file in `drizzle/`
-4. **Test Locally**: Run `pnpm dev` and verify functionality
+4. **Test Locally**: Run `npm run dev` and verify functionality
 5. **Commit**: Include both schema and migration files
 
 ## Baseline Migration
@@ -61,13 +61,13 @@ Future migrations should be additive only.
 
 ### "No changes detected" when expecting changes
 - Verify your schema file is exported from `src/db/schema.ts`
-- Run `pnpm drizzle-kit introspect` to see current DB state
+- Run `npx drizzle-kit introspect` to see current DB state
 
 ### Migration conflicts
 If migration files get out of sync:
 1. Backup your database
 2. Delete `.wrangler/state/v3/d1` (local only)
-3. Re-apply migrations with `pnpm dev` (auto-applies on start)
+3. Re-apply migrations with `npm run dev` (auto-applies on start)
 
 ## Production Considerations
 

@@ -52,19 +52,19 @@ git clone https://github.com/YOUR_USERNAME/tanstack-start-cloudflare-workers-sta
 cd my-app
 
 # Install dependencies
-pnpm install
+npm install
 
 # Copy environment variables
 cp .env.example .env
 
 # Set up Cloudflare resources (D1 database, KV namespace)
-pnpm setup:cloudflare
+npm run setup:cloudflare
 
 # Run migrations
-pnpm db:migrate:dev
+npm run db:migrate:dev
 
 # Start development server
-pnpm dev
+npm run dev
 ```
 
 ## Project Structure
@@ -86,29 +86,29 @@ src/
 
 ```bash
 # Development server
-pnpm dev
+npm run dev
 
 # Run tests
-pnpm test
+npm run test
 
 # Build for production
-pnpm build
+npm run build
 
 # Deploy to Cloudflare
-pnpm deploy
+npm run deploy
 ```
 
 ## Database
 
 ```bash
 # Generate migrations after schema changes
-pnpm db:generate
+npm run db:generate
 
 # Apply migrations
-pnpm db:migrate:dev
+npm run db:migrate:dev
 
 # Open Drizzle Studio
-pnpm db:studio:dev
+npm run db:studio:dev
 ```
 
 ## Adding New Features

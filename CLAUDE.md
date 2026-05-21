@@ -29,9 +29,9 @@ wrangler tail cloudflare-test-03 --format pretty
 
 ## Conventions that matter
 - **Path aliases**: Use `@/*` for `./src/*` imports
-- **Auth schema**: Never edit `src/db/auth.schema.ts` manually — run `pnpm auth:update` after changing auth config
+- **Auth schema**: Never edit `src/db/auth.schema.ts` manually — run `npm run auth:update` after changing auth config
 - **Styling**: Tailwind CSS v4 via `@tailwindcss/vite` plugin
-- **Package manager**: pnpm only (enforced by `packageManager` field)
+- **Package manager**: npm only
 - **Node version**: Requires Node >=18.0.0
 - **Testing**: 📖 详见 [devlogs/development-workflow.md](devlogs/development-workflow.md#2-测试)
 
@@ -39,7 +39,7 @@ wrangler tail cloudflare-test-03 --format pretty
 - **BETTER_AUTH_SECRET**: Must be set via `wrangler secret put BETTER_AUTH_SECRET` — never put in `wrangler.jsonc` vars
 - **GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET**: Must be set via `wrangler secret put` — Google OAuth credentials from Cloud Console
 - **PUBLIC_URL**: Must be set in Cloudflare dashboard for production (prevents host header injection)
-- **Runtime DB init**: `src/db/init.ts` auto-creates tables on first request — don't rely on this for schema updates in prod; use `pnpm db:migrate:prod`
+- **Runtime DB init**: `src/db/init.ts` auto-creates tables on first request — don't rely on this for schema updates in prod; use `npm run db:migrate:prod`
 - **wrangler.jsonc placeholders**: `database_id` and `database_name` need real values for deployment
 - **Env vars for drizzle-kit prod**: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_DATABASE_ID`, `CLOUDFLARE_D1_TOKEN` required in `.env` for `db:migrate:prod`
 
@@ -51,5 +51,5 @@ wrangler tail cloudflare-test-03 --format pretty
 ## Notes
 - Local D1 state lives in `.wrangler/state/v3/d1/` (auto-discovered by `drizzle.config.ts`)
 - `routeTree.gen.ts` is auto-generated — do not edit
-- Run `pnpm exec playwright install chromium` on first setup to install browser
+- Run `npx playwright install chromium` on first setup to install browser
 - **AI Workflows**: `.agent/workflows/*.md` contains reusable workflow definitions for AI assistants. Use `/feature-development` to invoke the standard feature development flow.

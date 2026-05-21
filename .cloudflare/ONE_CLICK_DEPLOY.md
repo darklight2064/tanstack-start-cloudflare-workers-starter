@@ -35,10 +35,10 @@ git clone https://github.com/YOUR_USERNAME/your-repo.git
 cd your-repo
 
 # 2. Install dependencies
-pnpm install
+npm install
 
 # 3. Apply migrations to production D1
-pnpm db:migrate:prod
+npm run db:migrate:prod
 ```
 
 ## What Gets Created Automatically
@@ -58,7 +58,7 @@ The deployment uses a default `BETTER_AUTH_SECRET` for testing. **Change it for 
 openssl rand -base64 32
 
 # Set it in Cloudflare
-pnpm wrangler secret put BETTER_AUTH_SECRET
+npx wrangler secret put BETTER_AUTH_SECRET
 # Paste the generated secret when prompted
 ```
 
@@ -80,10 +80,10 @@ cd your-repo
 # Setup resources
 export CLOUDFLARE_API_TOKEN="your_token"
 export CLOUDFLARE_ACCOUNT_ID="your_account_id"
-pnpm setup:cloudflare
+npm run setup:cloudflare
 
 # Deploy
-pnpm deploy
+npm run deploy
 ```
 
 ## Learn More

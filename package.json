@@ -2,10 +2,9 @@
   "name": "better-auth-cloudflare-tanstack-start",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@9.15.4",
   "engines": {
     "node": ">=18.0.0",
-    "pnpm": ">=9.0.0"
+    "npm": ">=10.0.0"
   },
   "scripts": {
     "dev": "vite dev --port 3000",
@@ -15,8 +14,8 @@
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:remote": "playwright test --config=playwright.remote.config.ts",
-    "deploy": "pnpm run build && pnpm db:migrate:prod && wrangler deploy",
-    "preview": "pnpm run build && vite preview",
+    "deploy": "npm run build && npm run db:migrate:prod && wrangler deploy",
+    "preview": "npm run build && vite preview",
     "setup:cloudflare": "./scripts/setup-cloudflare.sh",
     "cf-typegen": "wrangler types",
     "auth:generate": "npx --yes @better-auth/cli@latest generate --config src/auth/index.ts --output src/db/auth.schema.ts -y",

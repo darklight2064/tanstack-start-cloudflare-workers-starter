@@ -8,7 +8,7 @@ This template now includes comprehensive auto-deploy capabilities for Cloudflare
 
 - **File**: `scripts/setup-cloudflare.sh`
 - **Purpose**: Automatically create and configure Cloudflare resources
-- **Usage**: `pnpm setup:cloudflare`
+- **Usage**: `npm run setup:cloudflare`
 - **What it does**:
   - Creates D1 database
   - Creates KV namespace
@@ -22,7 +22,7 @@ This template now includes comprehensive auto-deploy capabilities for Cloudflare
 
 - **File**: `.github/workflows/deploy.yml.example`
 - **Best for**: Production environments
-- **Requirements**: Run `pnpm setup:cloudflare` first
+- **Requirements**: Run `npm run setup:cloudflare` first
 - **Features**:
   - Fast deployment
   - Automatic migrations
@@ -54,7 +54,7 @@ This template now includes comprehensive auto-deploy capabilities for Cloudflare
 # 1. Setup Cloudflare resources
 export CLOUDFLARE_API_TOKEN="your_token"
 export CLOUDFLARE_ACCOUNT_ID="your_account_id"
-pnpm setup:cloudflare
+npm run setup:cloudflare
 
 # 2. Enable auto-deploy
 mv .github/workflows/deploy.yml.example .github/workflows/deploy.yml
@@ -130,7 +130,7 @@ Deployed to Cloudflare Workers! 🎉
 - **First time**: Use the setup script to create resources
 - **Production**: Use simple deploy workflow
 - **Testing**: Use full auto-deploy workflow
-- **Manual control**: Use `pnpm deploy` instead
+- **Manual control**: Use `npm run deploy` instead
 
 ## 📚 Learn More
 
@@ -149,6 +149,6 @@ Common issues and solutions:
    → Check API token permissions
 
 3. **"Migration fails"**
-   → Run `pnpm db:migrate:prod` manually
+   → Run `npm run db:migrate:prod` manually
 
 See `DEPLOY.md` for more troubleshooting tips.
